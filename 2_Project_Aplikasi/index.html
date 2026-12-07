@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="UMKM Promo - Katalog produk UMKM khas Madura dengan fitur rekomendasi konten promosi, sistem akun, dan pembelian online.">
+<meta property="og:title" content="UMKM Promo">
+<meta property="og:description" content="Katalog produk UMKM khas Madura dengan fitur rekomendasi konten promosi dan pembelian online.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://adipranatasetiawan9.github.io/UMKM-Konten-Promosi-/">
+<title>UMKM PROMO - Katalog & Pemasaran Produk UMKM</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css?v=24">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#0a7a50">
+</head>
+<body class="d-flex flex-column min-vh-100">
+
+<nav class="navbar navbar-expand-lg bg-white border-bottom sticky-top">
+  <div class="container">
+    <button class="navbar-brand btn btn-link p-0 text-decoration-none d-flex align-items-center gap-2" type="button" data-page="beranda">
+      <span class="logo-mark">U</span>
+      <span class="fw-bold text-dark">UMKM<span class="text-success">Promo</span></span>
+    </button>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu" aria-controls="navMenu" aria-expanded="false" aria-label="Buka menu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navMenu">
+      <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+        <li class="nav-item"><button class="nav-link active" type="button" data-page="beranda">Beranda</button></li>
+        <li class="nav-item"><button class="nav-link" type="button" data-page="produk">Produk</button></li>
+        <li class="nav-item"><button class="nav-link" type="button" data-page="rekomendasi">Rekomendasi</button></li>
+        <li class="nav-item"><button class="nav-link" type="button" data-page="pesanan">Pesanan</button></li>
+        <li class="nav-item"><button class="nav-link" type="button" data-page="akun">Akun</button></li>
+        <li class="nav-item"><button class="nav-link" type="button" data-page="admin-stok">Kelola</button></li>
+        <li class="nav-item"><button class="nav-link" type="button" data-page="tentang">Tentang</button></li>
+        <li class="nav-item"><button class="nav-link" type="button" data-page="keranjang">🛒 Keranjang <span class="badge rounded-pill text-bg-danger" id="cartBadge" style="display:none;">0</span></button></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<main class="flex-grow-1">
+
+<section class="page" id="page-beranda">
+  <div class="hero-section py-5">
+    <div class="container py-lg-4">
+      <div class="row align-items-center g-4">
+        <div class="col-lg-7">
+          <span class="badge text-bg-warning mb-3">Digital Marketing UMKM</span>
+          <h1 class="display-5 fw-bold">Kembangkan Produk UMKM <span class="text-warning">Melalui Promosi Digital</span></h1>
+          <p class="lead">Kelola informasi produk dan temukan ide konten promosi yang sesuai untuk membantu memperkenalkan produk UMKM kepada masyarakat.</p>
+          <div class="d-flex flex-wrap gap-2">
+            <button class="btn btn-warning btn-lg" type="button" data-page="produk">Lihat Produk</button>
+            <button class="btn btn-outline-light btn-lg" type="button" data-page="rekomendasi">Buat Konten</button>
+          </div>
+        </div>
+        <div class="col-lg-5">
+          <div class="card border-0 shadow">
+            <div class="card-header bg-white fw-semibold">✦ Rekomendasi Konten</div>
+            <div class="card-body">
+              <span class="badge text-bg-success mb-2">Ide promosi</span>
+              <h3 class="h5">Kenalkan Produk Lokalmu</h3>
+              <p class="text-muted">Buat konten sederhana, informatif, dan menarik untuk memperkenalkan produk UMKM.</p>
+              <p class="small text-success mb-0">#UMKM #ProdukLokal #DigitalMarketing</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="container py-4">
+    <div class="row row-cols-1 row-cols-md-3 g-3">
+      <div class="col"><div class="card h-100 shadow-sm border-0"><div class="card-body"><div class="fs-2">🛍️</div><h3 class="h6 mt-2">Katalog produk</h3><p class="small text-muted mb-0">30 produk UMKM khas Madura lengkap dengan foto, harga, dan stok.</p></div></div></div>
+      <div class="col"><div class="card h-100 shadow-sm border-0"><div class="card-body"><div class="fs-2">📦</div><h3 class="h6 mt-2">Pesan dan pantau</h3><p class="small text-muted mb-0">Keranjang, QRIS, bukti bayar, dan status pesanan yang berubah langsung.</p></div></div></div>
+      <div class="col"><div class="card h-100 shadow-sm border-0"><div class="card-body"><div class="fs-2">✨</div><h3 class="h6 mt-2">Ide konten promosi</h3><p class="small text-muted mb-0">Dapatkan ide, caption, dan hashtag untuk mempromosikan produk.</p></div></div></div>
+    </div>
+  </div>
+  <div class="container pb-4">
+    <h2 class="h4 fw-bold mb-3">Produk Pilihan</h2>
+    <div id="featuredCarousel" class="carousel slide shadow-sm rounded overflow-hidden" data-bs-ride="carousel">
+      <div class="carousel-indicators" id="featuredIndicators"></div>
+      <div class="carousel-inner" id="featuredInner"></div>
+      <button class="carousel-control-prev" type="button" data-bs-target="#featuredCarousel" data-bs-slide="prev">
+        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+        <span class="visually-hidden">Sebelumnya</span>
+      </button>
+      <button class="carousel-control-next" type="button" data-bs-target="#featuredCarousel" data-bs-slide="next">
+        <span class="carousel-control-next-icon" aria-hidden="true"></span>
+        <span class="visually-hidden">Berikutnya</span>
+      </button>
+    </div>
+  </div>
+</section>
+
+<section class="page d-none" id="page-produk">
+  <div class="container py-4">
+    <p class="text-success fw-semibold small mb-1">KATALOG</p>
+    <h2 class="fw-bold">Produk Unggulan</h2>
+    <p class="text-muted">Temukan berbagai produk UMKM yang tersedia dalam katalog.</p>
+    <div class="card border-0 shadow-sm mb-4">
+      <div class="card-body">
+        <label for="productSearch" class="form-label fw-semibold">Cari Produk UMKM</label>
+        <div class="input-group mb-3">
+          <span class="input-group-text">🔍</span>
+          <input type="search" class="form-control" id="productSearch" placeholder="Cari produk UMKM..." autocomplete="off">
+          <button type="button" class="btn btn-outline-secondary" id="clearSearch" aria-label="Hapus pencarian">×</button>
+        </div>
+        <span class="form-label fw-semibold d-block">Filter Kategori</span>
+        <div class="d-flex flex-wrap gap-2" id="categoryFilters">
+          <button type="button" class="btn btn-sm btn-outline-success filter-button active" data-category="Semua">Semua</button>
+          <button type="button" class="btn btn-sm btn-outline-success filter-button" data-category="Makanan">Makanan</button>
+          <button type="button" class="btn btn-sm btn-outline-success filter-button" data-category="Minuman">Minuman</button>
+          <button type="button" class="btn btn-sm btn-outline-success filter-button" data-category="Fashion">Fashion</button>
+          <button type="button" class="btn btn-sm btn-outline-success filter-button" data-category="Kerajinan">Kerajinan</button>
+        </div>
+        <p class="small text-muted mt-3 mb-0" id="searchResultInfo" aria-live="polite">Menampilkan semua produk</p>
+      </div>
+    </div>
+    <div class="row row-cols-2 row-cols-md-3 row-cols-lg-4 g-3" id="productGrid"></div>
+  </div>
+</section>
+
+<section class="page d-none" id="page-rekomendasi">
+  <div class="container py-4">
+    <p class="text-success fw-semibold small mb-1">FITUR UTAMA</p>
+    <h2 class="fw-bold">Rekomendasi Konten Promosi</h2>
+    <p class="text-muted">Tentukan produk, target audiens, platform, dan gaya konten.</p>
+    <div class="card border-0 shadow-sm mb-4">
+      <div class="card-body">
+        <div class="row g-3">
+          <div class="col-md-6">
+            <label for="recommendationProduct" class="form-label">Produk</label>
+            <select id="recommendationProduct" class="form-select"><option value="">Pilih Produk</option></select>
+          </div>
+          <div class="col-md-6">
+            <label for="recommendationTarget" class="form-label">Target Audiens</label>
+            <select id="recommendationTarget" class="form-select">
+              <option value="">Pilih Target Audiens</option>
+              <option value="Remaja">Remaja</option>
+              <option value="Mahasiswa">Mahasiswa</option>
+              <option value="Keluarga">Keluarga</option>
+              <option value="Masyarakat Umum">Masyarakat Umum</option>
+            </select>
+          </div>
+          <div class="col-md-6">
+            <label for="recommendationPlatform" class="form-label">Platform Promosi</label>
+            <select id="recommendationPlatform" class="form-select">
+              <option value="">Pilih Platform</option>
+              <option value="Instagram">Instagram</option>
+              <option value="TikTok">TikTok</option>
+              <option value="Facebook">Facebook</option>
+              <option value="WhatsApp">WhatsApp</option>
+            </select>
+          </div>
+          <div class="col-md-6">
+            <label for="recommendationStyle" class="form-label">Gaya Konten</label>
+            <select id="recommendationStyle" class="form-select">
+              <option value="">Pilih Gaya Konten</option>
+              <option value="Informatif">Informatif</option>
+              <option value="Promosi">Promosi</option>
+              <option value="Storytelling">Storytelling</option>
+              <option value="Santai">Santai</option>
+            </select>
+          </div>
+        </div>
+        <button class="btn btn-success mt-3" id="recommendationButton" type="button">✨ Buat Rekomendasi</button>
+      </div>
+    </div>
+    <div class="card border-0 shadow-sm d-none" id="recommendationResult">
+      <div class="card-body">
+        <p class="text-success fw-semibold small mb-1">HASIL REKOMENDASI</p>
+        <h3 class="h4">Konten Promosi</h3>
+        <h4 class="h6 mt-3">💡 Ide Konten</h4>
+        <p id="resultIdea">-</p>
+        <h4 class="h6">✍️ Caption</h4>
+        <p id="resultCaption" style="white-space: pre-line;">-</p>
+        <h4 class="h6">#️⃣ Hashtag</h4>
+        <p id="resultHashtag">-</p>
+        <button class="btn btn-outline-success" id="copyRecommendation" type="button">📋 Salin Konten</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="page d-none" id="page-keranjang">
+  <div class="container py-4" style="max-width: 720px;">
+    <p class="text-success fw-semibold small mb-1">KERANJANG</p>
+    <h2 class="fw-bold">Keranjang Belanja</h2>
+    <p class="text-muted">Periksa produk, isi alamat pengiriman, lalu buat pesanan.</p>
+
+    <div id="cartEmpty" class="alert alert-light border" style="display:none;">
+      <p class="mb-2">Keranjang masih kosong.</p>
+      <button type="button" class="btn btn-success btn-sm" data-page="produk">Lihat Produk</button>
+    </div>
+
+    <div id="cartItems"></div>
+
+    <div id="cartLoginNotice" class="alert alert-warning" style="display:none;">
+      <p class="mb-2">Silakan masuk atau daftar dulu untuk melanjutkan pesanan.</p>
+      <button type="button" class="btn btn-success btn-sm" data-page="akun">Ke Halaman Akun</button>
+    </div>
+
+    <div id="cartCheckout" style="display:none;">
+      <div class="d-flex justify-content-between fw-bold fs-5 my-3"><span>Total Produk</span><span id="cartTotal">Rp0</span></div>
+      <p class="small text-muted">Ongkos kirim belum termasuk dan dikonfirmasi penjual lewat chat.</p>
+      <form id="checkoutForm" class="card card-body border-0 shadow-sm">
+        <div class="mb-3">
+          <label for="shipName" class="form-label">Nama Penerima</label>
+          <input type="text" class="form-control" id="shipName" required>
+        </div>
+        <div class="mb-3">
+          <label for="shipPhone" class="form-label">Nomor HP</label>
+          <input type="tel" class="form-control" id="shipPhone" placeholder="081234567890" required>
+        </div>
+        <div class="mb-3">
+          <label for="shipAddress" class="form-label">Alamat Lengkap</label>
+          <textarea class="form-control" id="shipAddress" rows="3" placeholder="Jalan, desa/kelurahan, kecamatan, kota, kode pos" required></textarea>
+        </div>
+        <div class="row g-3 mb-3">
+          <div class="col-md-6">
+            <label for="shipCourier" class="form-label">Kurir</label>
+            <select class="form-select" id="shipCourier">
+              <option value="JNE">JNE</option>
+              <option value="J&T Express">J&T Express</option>
+              <option value="SiCepat">SiCepat</option>
+              <option value="Pos Indonesia">Pos Indonesia</option>
+            </select>
+          </div>
+          <div class="col-md-6">
+            <label for="payMethod" class="form-label">Metode Pembayaran</label>
+            <select class="form-select" id="payMethod">
+              <option value="Transfer Bank BRI">Transfer Bank BRI</option>
+              <option value="Transfer Bank BCA">Transfer Bank BCA</option>
+              <option value="Transfer Bank Mandiri">Transfer Bank Mandiri</option>
+              <option value="Transfer Bank Lainnya">Transfer Bank Lainnya</option>
+              <option value="DANA">DANA</option>
+              <option value="OVO">OVO</option>
+              <option value="GoPay">GoPay</option>
+              <option value="ShopeePay">ShopeePay</option>
+            </select>
+          </div>
+        </div>
+        <p class="text-danger small" id="checkoutError"></p>
+        <button type="submit" class="btn btn-success w-100" id="checkoutButton">Buat Pesanan</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section class="page d-none" id="page-pesanan">
+  <div class="container py-4" style="max-width: 760px;">
+    <p class="text-success fw-semibold small mb-1">PESANAN</p>
+    <h2 class="fw-bold">Pesanan</h2>
+    <p class="text-muted">Pantau dan kelola pesanan di sini.</p>
+
+    <input type="file" id="proofInput" accept="image/*" style="display:none;">
+
+    <div id="buyerOrdersView">
+      <div id="ordersLoginNotice" class="alert alert-warning" style="display:none;">
+        <p class="mb-2">Silakan masuk atau daftar dulu untuk melihat pesanan kamu.</p>
+        <button type="button" class="btn btn-success btn-sm" data-page="akun">Ke Halaman Akun</button>
+      </div>
+      <div id="ordersEmpty" class="alert alert-light border" style="display:none;">
+        <p class="mb-2">Belum ada pesanan. Yuk mulai belanja produk UMKM!</p>
+        <button type="button" class="btn btn-success btn-sm" data-page="produk">Lihat Produk</button>
+      </div>
+      <div id="ordersList"></div>
+    </div>
+
+    <div id="adminOrdersView" style="display:none;">
+      <div id="adminOrdersList"></div>
+    </div>
+  </div>
+</section>
+
+<section class="page d-none" id="page-akun">
+  <div class="container py-4" style="max-width: 640px;">
+    <p class="text-success fw-semibold small mb-1">AKUN</p>
+    <h2 class="fw-bold">Masuk atau Daftar</h2>
+    <p class="text-muted">Buat akun untuk mulai membeli produk UMKM.</p>
+
+    <div id="authLoggedOut">
+      <ul class="nav nav-tabs mb-3">
+        <li class="nav-item"><button type="button" class="nav-link active" data-auth-tab="login">Masuk</button></li>
+        <li class="nav-item"><button type="button" class="nav-link" data-auth-tab="register">Daftar</button></li>
+      </ul>
+
+      <form id="loginForm" class="card card-body border-0 shadow-sm">
+        <div class="mb-3">
+          <label for="loginEmail" class="form-label">Email</label>
+          <input type="email" class="form-control" id="loginEmail" required>
+        </div>
+        <div class="mb-3">
+          <label for="loginPassword" class="form-label">Password</label>
+          <input type="password" class="form-control" id="loginPassword" required>
+        </div>
+        <p class="text-danger small mb-2" id="loginError"></p>
+        <button type="submit" class="btn btn-success w-100">Masuk</button>
+        <button type="button" class="btn btn-link btn-sm mt-2" id="forgotPasswordButton">Lupa password?</button>
+      </form>
+
+      <form id="registerForm" class="card card-body border-0 shadow-sm" style="display:none;">
+        <div class="mb-3">
+          <label for="registerName" class="form-label">Nama</label>
+          <input type="text" class="form-control" id="registerName" required>
+        </div>
+        <div class="mb-3">
+          <label for="registerEmail" class="form-label">Email</label>
+          <input type="email" class="form-control" id="registerEmail" required>
+        </div>
+        <div class="mb-3">
+          <label for="registerPassword" class="form-label">Password (min. 6 karakter)</label>
+          <input type="password" class="form-control" id="registerPassword" required minlength="6">
+        </div>
+        <p class="text-danger small mb-2" id="registerError"></p>
+        <button type="submit" class="btn btn-success w-100">Daftar</button>
+      </form>
+    </div>
+
+    <div id="authLoggedIn" style="display:none;">
+      <div class="card border-0 shadow-sm mb-3">
+        <div class="card-body">
+          <div class="d-flex gap-3 align-items-center mb-3">
+            <div class="avatar avatar-clickable rounded-circle overflow-hidden bg-success-subtle d-flex align-items-center justify-content-center flex-shrink-0" id="accountAvatar"></div>
+            <div>
+              <div class="d-flex align-items-center gap-2 flex-wrap">
+                <h3 class="h5 mb-0" id="accountName">-</h3>
+                <button type="button" class="btn btn-link btn-sm p-0" id="editNameButton">✏️ Ubah</button>
+              </div>
+              <form id="editNameForm" class="gap-2 flex-wrap my-1" style="display:none;">
+                <input type="text" class="form-control form-control-sm w-auto" id="editNameInput" required>
+                <button type="submit" class="btn btn-success btn-sm">Simpan</button>
+                <button type="button" class="btn btn-outline-secondary btn-sm" id="editNameCancel">Batal</button>
+              </form>
+              <p class="text-muted small mb-0" id="accountEmail">-</p>
+            </div>
+          </div>
+          <input type="file" id="accountPhotoInput" accept="image/*" style="display:none;">
+          <div class="d-flex flex-wrap gap-2">
+            <button type="button" class="btn btn-outline-success btn-sm" id="accountPhotoButton">🖼️ Ubah Foto Profil</button>
+            <button type="button" class="btn btn-outline-danger btn-sm" id="logoutButton">Keluar</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="row row-cols-2 row-cols-md-4 g-2 mb-3 text-center">
+        <div class="col"><button type="button" class="card w-100 border-0 shadow-sm py-2" data-page="pesanan"><span class="fs-4 fw-bold text-success" id="countBelumBayar">0</span><span class="small text-muted">Belum Bayar</span></button></div>
+        <div class="col"><button type="button" class="card w-100 border-0 shadow-sm py-2" data-page="pesanan"><span class="fs-4 fw-bold text-success" id="countDiproses">0</span><span class="small text-muted">Diproses</span></button></div>
+        <div class="col"><button type="button" class="card w-100 border-0 shadow-sm py-2" data-page="pesanan"><span class="fs-4 fw-bold text-success" id="countDikirim">0</span><span class="small text-muted">Dikirim</span></button></div>
+        <div class="col"><button type="button" class="card w-100 border-0 shadow-sm py-2" data-page="pesanan"><span class="fs-4 fw-bold text-success" id="countSelesai">0</span><span class="small text-muted">Selesai</span></button></div>
+      </div>
+
+      <div class="list-group shadow-sm">
+        <button type="button" class="list-group-item list-group-item-action" data-page="produk">🛍️ Lihat Produk</button>
+        <button type="button" class="list-group-item list-group-item-action" data-page="keranjang">🛒 Keranjang Saya</button>
+        <button type="button" class="list-group-item list-group-item-action" id="accountChatButton">💬 Chat dengan Penjual</button>
+        <button type="button" class="list-group-item list-group-item-action" data-page="tentang">🏪 Tentang Toko</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="page d-none" id="page-admin-stok">
+  <div class="container py-4" style="max-width: 760px;">
+    <p class="text-success fw-semibold small mb-1">KHUSUS PENJUAL</p>
+    <h2 class="fw-bold">Kelola Produk dan Stok</h2>
+    <p class="text-muted">Tambah produk baru, ubah data produk, atur stok, atau sembunyikan produk.</p>
+    <div id="onlyAdminNotice" class="alert alert-warning">Halaman ini hanya bisa diakses oleh pemilik toko.</div>
+    <div id="adminStockList" style="display:none;"></div>
+  </div>
+</section>
+
+<section class="page d-none" id="page-chat">
+  <div class="container py-4" style="max-width: 760px;">
+    <p class="text-success fw-semibold small mb-1">CHAT</p>
+    <h2 class="fw-bold" id="chatWithLabel">Chat dengan Penjual</h2>
+    <p class="text-muted">Kirim pesan langsung ke penjual UMKM Promo.</p>
+
+    <div id="chatInboxNotice" class="alert alert-warning" style="display:none;">
+      <p class="mb-2">Silakan masuk atau daftar dulu untuk mulai chat.</p>
+      <button type="button" class="btn btn-success btn-sm" data-page="akun">Ke Halaman Akun</button>
+    </div>
+
+    <div id="chatInbox" class="list-group" style="display:none;"></div>
+
+    <div id="chatThread" style="display:none;">
+      <button type="button" class="btn btn-outline-secondary btn-sm mb-2" id="chatBackButton" style="display:none;">← Kembali ke Daftar Chat</button>
+      <div id="chatMessages" class="chat-box border rounded bg-white p-3 mb-2"></div>
+      <form id="chatForm" class="input-group">
+        <input type="text" class="form-control" id="chatInput" placeholder="Tulis pesan..." autocomplete="off" required>
+        <button type="submit" class="btn btn-success">Kirim</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section class="page d-none" id="page-tentang">
+  <div class="container py-4" style="max-width: 760px;">
+    <p class="text-success fw-semibold small mb-1">TENTANG SISTEM</p>
+    <h2 class="fw-bold">UMKM PROMO</h2>
+    <p>UMKM Promo merupakan rancangan sistem informasi pemasaran produk UMKM berbasis website yang menyediakan katalog produk dan fitur rekomendasi konten promosi.</p>
+    <div class="row row-cols-1 row-cols-md-3 g-3 mb-4">
+      <div class="col"><div class="card h-100 shadow-sm border-0"><div class="card-body"><div class="fs-2">💻</div><h3 class="h6 mt-2">Teknologi</h3><p class="small text-muted mb-0">HTML, CSS (Bootstrap), JavaScript, dan Firebase.</p></div></div></div>
+      <div class="col"><div class="card h-100 shadow-sm border-0"><div class="card-body"><div class="fs-2">🎯</div><h3 class="h6 mt-2">Tujuan</h3><p class="small text-muted mb-0">Membantu UMKM menyiapkan ide konten promosi.</p></div></div></div>
+      <div class="col"><div class="card h-100 shadow-sm border-0"><div class="card-body"><div class="fs-2">📱</div><h3 class="h6 mt-2">Platform</h3><p class="small text-muted mb-0">Website responsif untuk desktop dan mobile.</p></div></div></div>
+    </div>
+    <div class="card border-0 shadow-sm mb-4">
+      <div class="card-body d-flex align-items-center gap-3">
+        <div class="avatar avatar-clickable rounded-circle overflow-hidden bg-success-subtle d-flex align-items-center justify-content-center flex-shrink-0" id="tokoAvatar"></div>
+        <div>
+          <strong>Pemilik Toko</strong>
+          <p class="mb-0 text-muted">Raden Adi Pranata Setiawan</p>
+        </div>
+      </div>
+    </div>
+
+    <h3 class="h5 fw-bold mb-3">Pertanyaan Umum</h3>
+    <div class="accordion shadow-sm" id="faqAccordion">
+      <div class="accordion-item">
+        <h4 class="accordion-header"><button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faq1" aria-expanded="true" aria-controls="faq1">Bagaimana cara memesan?</button></h4>
+        <div id="faq1" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion"><div class="accordion-body small">Pilih produk, atur jumlah, tambahkan ke keranjang, isi alamat pengiriman, lalu buat pesanan.</div></div>
+      </div>
+      <div class="accordion-item">
+        <h4 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq2" aria-expanded="false" aria-controls="faq2">Bagaimana cara membayar?</button></h4>
+        <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion"><div class="accordion-body small">Pembayaran lewat QRIS (DANA). Setelah membayar, unggah bukti bayar di halaman Pesanan, lalu penjual mengonfirmasinya secara manual.</div></div>
+      </div>
+      <div class="accordion-item">
+        <h4 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq3" aria-expanded="false" aria-controls="faq3">Bagaimana dengan ongkos kirim dan resi?</button></h4>
+        <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion"><div class="accordion-body small">Ongkos kirim dikonfirmasi penjual lewat chat. Nomor resi diisi penjual saat barang dikirim dan tampil di halaman Pesanan.</div></div>
+      </div>
+      <div class="accordion-item">
+        <h4 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq4" aria-expanded="false" aria-controls="faq4">Siapa yang bisa memberi ulasan?</button></h4>
+        <div id="faq4" class="accordion-collapse collapse" data-bs-parent="#faqAccordion"><div class="accordion-body small">Hanya pembeli yang pesanannya sudah berstatus Selesai. Ulasan terlihat oleh semua pengunjung dan email pengulas disamarkan.</div></div>
+      </div>
+      <div class="accordion-item">
+        <h4 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq5" aria-expanded="false" aria-controls="faq5">Apakah rekomendasi konten memakai AI?</button></h4>
+        <div id="faq5" class="accordion-collapse collapse" data-bs-parent="#faqAccordion"><div class="accordion-body small">Tidak. Rekomendasi konten dibuat dari template berbasis aturan, berdasarkan produk, target audiens, platform, dan gaya yang dipilih.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<div class="modal fade" id="productModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+    <div class="modal-content">
+      <div class="modal-header border-0 pb-0">
+        <span class="badge text-bg-success" id="modalProductCategory">Makanan</span>
+        <button type="button" class="btn-close" id="modalClose" data-bs-dismiss="modal" aria-label="Tutup"></button>
+      </div>
+      <div class="modal-body">
+        <img class="img-fluid rounded w-100 mb-3 product-img" id="modalProductIcon" src="" alt="">
+        <h2 class="h4" id="modalProductName">Keripik Tette</h2>
+        <p class="fs-5 fw-bold text-success" id="modalProductPrice">Rp15.000</p>
+        <p class="text-muted" id="modalProductDescription">Deskripsi produk.</p>
+        <p class="small fw-semibold mb-1" id="modalProductStock"></p>
+        <p class="small fw-semibold text-warning" id="modalRatingSummary"></p>
+        <div class="small mb-3" id="modalReviewsList"></div>
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <span>Jumlah</span>
+          <div class="input-group input-group-sm w-auto">
+            <button type="button" class="btn btn-outline-success" id="modalQtyMinus">−</button>
+            <span class="input-group-text" id="modalQty">1</span>
+            <button type="button" class="btn btn-outline-success" id="modalQtyPlus">+</button>
+          </div>
+        </div>
+        <div class="d-grid gap-2">
+          <button class="btn btn-success" id="modalBuyButton" type="button">⚡ Beli Sekarang</button>
+          <button class="btn btn-outline-success" id="modalAddCartButton" type="button">🛒 Tambah ke Keranjang</button>
+          <button class="btn btn-outline-secondary" id="modalPromoButton" type="button">✨ Buat Konten Promosi</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal fade" id="photoViewer" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-lg modal-dialog-scrollable">
+    <div class="modal-content bg-dark text-white">
+      <div class="modal-header border-0">
+        <h2 class="modal-title h6">Foto</h2>
+        <button type="button" class="btn-close btn-close-white" id="photoViewerClose" data-bs-dismiss="modal" aria-label="Tutup"></button>
+      </div>
+      <div class="modal-body text-center p-0 overflow-auto" id="photoViewerImageWrap">
+        <img id="photoViewerImage" class="img-fluid" src="" alt="Foto">
+      </div>
+      <div class="modal-footer border-0 justify-content-center">
+        <span class="small text-secondary w-100 text-center">Ketuk 2x pada foto untuk perbesar</span>
+        <button type="button" class="btn btn-light btn-sm" id="photoViewerChange" style="display:none;">🖼️ Ganti Foto</button>
+        <button type="button" class="btn btn-light btn-sm" id="photoViewerShare">🔗 Bagikan</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal fade" id="resiModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 class="modal-title h5">Nomor Resi Pengiriman</h2>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
+      </div>
+      <div class="modal-body">
+        <label for="resiInput" class="form-label">Masukkan nomor resi (boleh dikosongkan)</label>
+        <input type="text" class="form-control" id="resiInput" autocomplete="off">
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Batal</button>
+        <button type="button" class="btn btn-success" id="resiSaveButton">Simpan dan Tandai Dikirim</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer class="bg-dark text-light text-center py-3 mt-5">
+  <div class="container">
+    <strong>UMKM PROMO</strong>
+    <p class="small text-secondary mb-2">Sistem Informasi Pemasaran Produk UMKM</p>
+    <p class="small text-secondary mb-0">Created by © R. ADI PRANATA SETIAWAN<br>TEKNIK INFORMATIKA A²³<br>UNIVERSITAS ISLAM MADURA</p>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="js/products.js?v=24"></script>
+<script src="js/app.js?v=24"></script>
+<script type="module" src="js/firebase-config.js?v=24"></script>
+<script type="module" src="js/auth.js?v=24"></script>
+<script type="module" src="js/orders.js?v=24"></script>
+<script type="module" src="js/admin.js?v=24"></script>
+<script type="module" src="js/admin-orders.js?v=24"></script>
+<script type="module" src="js/chat.js?v=24"></script>
+<script type="module" src="js/profile.js?v=24"></script>
+<script type="module" src="js/reviews.js?v=24"></script>
+<script type="module" src="js/cart.js?v=24"></script>
+<script type="module" src="js/forgot.js?v=24"></script>
+<script type="module" src="js/catalog.js?v=24"></script>
+<script type="module" src="js/voucher.js?v=24"></script>
+<script type="module" src="js/notifikasi.js?v=24"></script>
+<script type="module" src="js/laporan.js?v=24"></script>
+</body>
+</html>
