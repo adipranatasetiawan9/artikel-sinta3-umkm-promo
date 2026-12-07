@@ -70,8 +70,8 @@ Sistem informasi pemasaran produk UMKM berbasis website (**UMKM Promo**) dengan 
 ---
 
 ## Daftar Pustaka
-[1] Nungsiyati, E. Febriyani, S. Mukodimah, dan M. Muslihudin, "Sistem Informasi Pemasaran Produk UMKM Berbasis Website," *Jurnal TAM (Technology Acceptance Model)*, vol. 15, no. 1, hlm. 74–82, Jul. 2024.
-[2] R. Haediprawira, R. Y. Go, M. H. Afrian, dan J. Sunupurwa, "Perancangan Website E-commerce Fashion dengan Brand Prolific Studi Kasus: Prolific Studio," *SINTA (Jurnal Sistem Informasi dan Teknologi Komputasi)*, vol. 2, no. 4, Agu. 2025.
-[3] M. Sholeh, S. Suraya, dan R. Y. Rachmawati, "Penggunaan Aplikasi Canva sebagai Desain Konten Promosi bagi Pelaku UMKM," *Abdimas Altruis: Jurnal Pengabdian Kepada Masyarakat*, vol. 6, no. 2, 2023.
-[4] L. Indrayani, F. Awopi, dan S. Zabir, "Sistem Informasi Pemasaran Usaha Kecil Menengah (UKM) Berbasis Website," *Dinamis*, vol. 17, no. 1, hlm. 111–116, 2020.
-[5] M. Yusuf dan R. Amalia, "Sistem Informasi E-Commerce Berbasis Website dengan Metode Pengujian User Acceptance Testing," *JSITIK: Jurnal Sistem Informasi dan Teknologi Informasi Komputer*, vol. 2, no. 2, hlm. 113–127, 2024.
+[1] R. Hanum, D. H. Fachrudin, dan C. Rohyana, "Rancang Bangun Sistem Informasi UMKM Berbasis Web untuk Promosi Digital Menggunakan Metode Rapid Application Development (RAD)," *MALCOM: Indonesian Journal of Machine Learning and Computer Science*, vol. 6, no. 1, hlm. 314–323, Jan. 2026, doi: 10.57152/malcom.v6i1.2421.
+[2] H. Yakub, B. Daniawan, A. Wijaya, dan L. Damayanti, "Sistem Informasi E-Commerce Berbasis Website Dengan Metode Pengujian User Acceptance Testing," *JSITIK: Jurnal Sistem Informasi dan Teknologi Informasi Komputer*, vol. 2, no. 2, hlm. 113–127, Jun. 2024, doi: 10.53624/jsitik.v2i2.362.
+[3] Nungsiyati, E. Febriyani, S. Mukodimah, dan M. Muslihudin, "Sistem Informasi Pemasaran Produk UMKM Berbasis Website," *Jurnal TAM (Technology Acceptance Model)*, vol. 15, no. 1, hlm. 74–82, Jul. 2024.
+[4] I. D. Perwitasari dkk., "Web-Based MSMEs Promotion Catalog System Design using Agile Scrum," *JIMAT*, vol. 4, no. 4, doi: 10.47065/jimat.v4i4.407.
+[5] A. Pratama, *Sistem Informasi Penjualan Produk UMKM Berbasis Website*, Naskah Publikasi Teknik Informatika, Universitas Muhammadiyah Surakarta, 2023.
