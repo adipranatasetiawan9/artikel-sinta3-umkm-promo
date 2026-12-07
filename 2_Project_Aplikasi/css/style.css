@@ -1,0 +1,32 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@400;500;600&display=swap');
+
+/* TEMA: ubah warna di blok ini untuk mengganti tampilan seluruh website */
+:root {
+  --warna-utama: #0a7a50;
+  --warna-utama-gelap: #08623f;
+  --warna-gelap: #0f2b24;
+  --warna-aksen: #d99a1b;
+  --bs-success-rgb: 10, 122, 80;
+  --bs-body-font-family: 'Poppins', system-ui, sans-serif;
+}
+
+body { background: #f6f8f7; }
+h1, h2, .navbar-brand span.fw-bold { font-family: 'Playfair Display', Georgia, serif; }
+.text-success { color: var(--warna-utama) !important; }
+.btn-success { --bs-btn-bg: var(--warna-utama); --bs-btn-border-color: var(--warna-utama); --bs-btn-hover-bg: var(--warna-utama-gelap); --bs-btn-hover-border-color: var(--warna-utama-gelap); --bs-btn-active-bg: var(--warna-utama-gelap); --bs-btn-active-border-color: var(--warna-utama-gelap); --bs-btn-disabled-bg: var(--warna-utama); --bs-btn-disabled-border-color: var(--warna-utama); }
+.btn-outline-success { --bs-btn-color: var(--warna-utama); --bs-btn-border-color: var(--warna-utama); --bs-btn-hover-bg: var(--warna-utama); --bs-btn-hover-border-color: var(--warna-utama); --bs-btn-active-bg: var(--warna-utama); --bs-btn-active-border-color: var(--warna-utama); }
+.navbar .nav-link.active { color: var(--warna-utama); font-weight: 600; }
+.navbar::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 5px; background: repeating-linear-gradient(135deg, var(--warna-utama) 0 10px, var(--warna-aksen) 10px 14px, var(--warna-gelap) 14px 24px); }
+
+.logo-mark { width: 34px; height: 34px; border-radius: 8px; background: var(--warna-utama); color: #fff; display: inline-flex; align-items: center; justify-content: center; font-weight: 700; }
+.hero-section { background-image: radial-gradient(rgba(255, 255, 255, .08) 1px, transparent 1px), linear-gradient(135deg, var(--warna-gelap) 0%, var(--warna-utama) 100%); background-size: 22px 22px, auto; color: #fff; }
+
+.product-img { aspect-ratio: 4 / 3; object-fit: cover; }
+.product-card { cursor: pointer; transition: transform .15s ease; }
+.product-card:hover { transform: translateY(-3px); }
+.product-stock, .product-rating { display: block; }
+
+.avatar { width: 72px; height: 72px; }
+.avatar-clickable { cursor: pointer; }
+#photoViewerImage.zoomed-img { max-width: none; width: 220%; }
+.chat-box { height: 55vh; overflow-y: auto; }
