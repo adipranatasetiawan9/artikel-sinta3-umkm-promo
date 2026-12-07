@@ -1,77 +1,138 @@
 # Rancang Bangun Sistem Informasi Pemasaran Produk UMKM Berbasis Website dengan Fitur Rekomendasi Konten Promosi
 
-**Raden Adi Pranata Setiawan**
-Program Studi Teknik Informatika, Fakultas Teknik, Universitas Islam Madura, Pamekasan, Indonesia
-Email: adipranatasetiawan9@users.noreply.github.com
+**Raden Adi Pranata Setiawan**  
+Program Studi Teknik Informatika, Fakultas Teknik, Universitas Islam Madura, Pamekasan, Indonesia  
+Email: adipranatasetiawan9@gmail.com  
+
+---
 
 ## Abstrak
-Pelaku Usaha Mikro, Kecil, dan Menengah (UMKM) kerap menghadapi kendala dalam memperluas jangkauan pemasaran digital, mengelola stok serta transaksi pesanan secara terstruktur, dan menyusun materi promosi yang konsisten untuk media sosial. Penelitian ini bertujuan merancang dan membangun sistem informasi pemasaran produk UMKM berbasis website yang terintegrasi dengan fitur rekomendasi konten promosi otomatis berbasis templat. Metode pengembangan perangkat lunak menggunakan pendekatan perancangan terstruktur berbasis antarmuka responsif Bootstrap 5, logika JavaScript modular, serta layanan Firebase Authentication dan Cloud Firestore sebagai basis data waktu nyata (*real-time*). Berdasarkan tinjauan literatur sistematis (*Systematic Literature Review*) terhadap penelitian pemasaran digital UMKM periode 2020–2026, integrasi katalog daring dengan alat bantu penyusunan materi promosi dibutuhkan untuk meningkatkan efisiensi operasional penjual. Pengujian fungsional dilakukan menggunakan metode *Black-Box Testing* pada 16 skenario pengujian untuk peran pengunjung, pembeli, dan administrator dengan tingkat keberhasilan 100%. Evaluasi penerimaan pengguna melalui *User Acceptance Testing* (UAT) terhadap 10 responden menghasilkan skor kelayakan sebesar 72,15% yang termasuk dalam kategori layak digunakan sebagai media pemasaran produk UMKM.
+Pelaku Usaha Mikro, Kecil, dan Menengah (UMKM) umumnya menghadapi kendala dalam memperluas jangkauan pemasaran digital, mengelola ketersediaan stok secara akurat, serta menyusun materi promosi produk yang menarik secara konsisten. Penelitian ini bertujuan merancang, membangun, dan mengevaluasi sistem informasi pemasaran produk UMKM berbasis website yang dilengkapi modul rekomendasi templat konten promosi otomatis guna mendukung digitalisasi penjualan dan promosi usaha kecil. Pengembangan sistem menerapkan pendekatan rekayasa perangkat lunak terstruktur dengan arsitektur web responsif berbasis HTML5, Bootstrap 5, JavaScript ES Modules, serta layanan autentikasi dan basis data waktu nyata Cloud Firestore. Evaluasi sistem dilaksanakan melalui dua tahapan pengujian, yaitu pengujian Alpha menggunakan metode *Black-Box Testing* pada 16 skenario fungsional lintas peran (pengunjung, pembeli, dan administrator) serta pengujian Beta menggunakan metode *User Acceptance Testing* (UAT) dengan kuesioner skala Likert lima tingkat kepada 10 responden berdasarkan aspek *Learnability*, *Efficiency*, *Memorability*, *Errors*, dan *Satisfaction*. Hasil pengujian Alpha menunjukkan tingkat keberhasilan fungsional sebesar 100% (16 dari 16 skenario berjalan valid), sedangkan hasil UAT memperoleh skor kelayakan rata-rata sebesar 72,15% yang termasuk dalam kategori Baik atau Layak (rentang interval 60%–79,99%). Sistem ini terbukti mampu menyederhanakan proses pembuatan naskah promosi produk sekaligus mengintegrasikan alur transaksi daring dan pencatatan laporan penjualan UMKM.
 
-**Kata Kunci:** *Black-Box Testing*, E-Commerce, Firebase, Konten Promosi, Sistem Informasi, UMKM, *User Acceptance Testing*.
-
----
-
-## 1. Pendahuluan
-Perkembangan teknologi informasi mendorong pelaku Usaha Mikro, Kecil, dan Menengah (UMKM) untuk bertransformasi dari pola pemasaran konvensional menuju ekosistem perdagangan elektronik (*e-commerce*) berbasis website [1]. Meskipun demikian, hasil tinjauan literatur sistematis (*Systematic Literature Review*) pada sejumlah penelitian pengembangan sistem informasi UMKM menunjukkan tiga permasalahan utama yang masih sering ditemui di lapangan. Pertama, pengelolaan katalog produk, pembaruan ketersediaan stok, dan pencatatan pesanan pelanggan masih dilakukan secara manual melalui aplikasi pesan instan sehingga rentan menimbulkan kesalahan pencatatan [2]. Kedua, pelaku UMKM memiliki keterbatasan waktu dan keterampilan penyusunan naskah pemasaran (*copywriting*) untuk mempromosikan produk ke kanal media sosial [3]. Ketiga, keterbatasan infrastruktur perangkat keras membuat pelaku usaha membutuhkan aplikasi berbasis web yang ringan, responsif, dan dapat dikelola langsung melalui perangkat telepon pintar (*smartphone*) [4].
-
-Penelitian terdahulu telah mengkaji perancangan website pemasaran produk UMKM untuk memperluas akses informasi produk kepada konsumen [1], [4]. Studi lain menerapkan autentikasi pengguna, keranjang belanja, dan manajemen transaksi dalam website *e-commerce* guna menggantikan alur pemesanan manual [2]. Sementara itu, kajian pemanfaatan templat desain digital membuktikan bahwa penyediaan kerangka materi promosi terstruktur membantu pelaku UMKM menghasilkan konten pemasaran yang lebih konsisten [3]. Namun, sebagian besar sistem tersebut masih memisahkan antara pengelolaan transaksi *e-commerce* dan penyusunan materi promosi produk dalam satu alur kerja terpadu.
-
-Berdasarkan celah penelitian tersebut, penelitian ini merancang dan mengimplementasikan sistem informasi pemasaran produk UMKM berbasis website bernama **UMKM Promo** dengan fitur rekomendasi konten promosi berbasis templat (judul promosi, *caption*, dan tagar otomatis berdasarkan data produk). Sistem dibangun menggunakan arsitektur aplikasi web ringan dengan Bootstrap 5, JavaScript modular, serta Firebase Authentication dan Cloud Firestore guna mendukung autentikasi akun, keranjang belanja, penggunaan kode voucher, pembayaran QRIS dengan unggah bukti bayar, pengelolaan retur, hingga pelaporan penjualan berkala beserta ekspor data CSV. Evaluasi sistem dilakukan melalui pengujian fungsional *Black-Box Testing* dan pengukuran penerimaan pengguna menggunakan *User Acceptance Testing* (UAT) [5].
+**Kata Kunci:** *Black-Box Testing*; Cloud Firestore; Konten Promosi; Pemasaran UMKM; *User Acceptance Testing*
 
 ---
 
-## 2. Metode Penelitian
-Penelitian ini dilaksanakan melalui empat tahapan terstruktur, yaitu studi literatur sistematis (*Systematic Literature Review*), perancangan arsitektur sistem, implementasi perangkat lunak, dan pengujian sistem.
+## Abstract
+*Micro, Small, and Medium Enterprises (MSMEs) frequently encounter operational barriers in expanding digital marketing reach, maintaining accurate real-time inventory records, and consistently producing engaging promotional copy. This study aims to design, develop, and evaluate a web-based MSME product marketing information system integrated with an automated promotional content recommendation module to support digital sales and product promotion. The system was engineered using a structured software development approach utilizing responsive web technologies (HTML5, Bootstrap 5, and JavaScript ES Modules) paired with cloud-based authentication and real-time Cloud Firestore database synchronization. System evaluation was conducted in two stages: Alpha testing using the Black-Box method across 16 functional scenarios covering guest, buyer, and administrator roles, and Beta testing using User Acceptance Testing (UAT) with a five-point Likert scale questionnaire administered to 10 respondents across Learnability, Efficiency, Memorability, Errors, and Satisfaction dimensions. Alpha testing achieved a 100% functional validity rate (16 out of 16 scenarios passed), while Beta UAT yielded an average usability acceptance score of 72.15%, falling into the Good or Feasible category (60%–79.99% interval). The proposed system effectively streamlines promotional text generation while integrating end-to-end online ordering and sales reporting for MSMEs.*
 
-### 2.1 Studi Literatur Sistematis (*Systematic Literature Review*)
-Tahap *Systematic Literature Review* (SLR) diterapkan untuk merumuskan kebutuhan fungsional sistem berdasarkan bukti empiris penelitian terdahulu pada rentang tahun 2020–2026. Protokol SLR disusun melalui tiga pertanyaan penelitian (*Research Questions*): (1) bagaimana arsitektur sistem informasi pemasaran berbasis web yang efektif bagi UMKM, (2) bagaimana fitur rekomendasi konten promosi membantu penyusunan materi pemasaran digital, serta (3) bagaimana tingkat kelayakan sistem berdasarkan pengujian *Black-Box Testing* dan *User Acceptance Testing* (UAT). Kriteria inklusi mencakup artikel jurnal terindeks yang membahas sistem informasi pemasaran UMKM, *e-commerce* berbasis web, dan evaluasi kelayakan aplikasi, sedangkan artikel non-perancangan sistem maupun publikasi duplikat dieksklusi.
-
-### 2.2 Perancangan Sistem
-Arsitektur aplikasi **UMKM Promo** dirancang menggunakan pola aplikasi web satu halaman (*Single-Page Application* ringan) yang dioptimalkan agar dapat diakses melalui peramban seluler maupun desktop. Struktur data pada Cloud Firestore dibagi menjadi empat koleksi utama, yaitu `products` (data produk, harga, kategori, dan stok waktu nyata), `orders` (riwayat transaksi, metode pembayaran QRIS, bukti bayar, status pengiriman, dan pengajuan retur), `chats` (pesan langsung antara pembeli dan penjual), serta `sales` (arsip laporan penjualan berkala).
-
-### 2.3 Metode Pengujian
-Evaluasi kualitas perangkat lunak dilakukan melalui dua pendekatan:
-1. ***Black-Box Testing*:** Menguji kesesuaian keluaran setiap fungsi antarmuka pada 16 skenario pengujian yang mencakup peran pengunjung, pembeli, dan administrator tanpa memeriksa struktur kode internal.
-2. ***User Acceptance Testing* (UAT):** Mengukur tingkat penerimaan dan kemudahan penggunaan sistem oleh pengguna akhir melalui kuesioner terstruktur yang disebarkan kepada 10 responden.
+**Keywords:** *Black-Box Testing*; Cloud Firestore; MSME Marketing; Promotional Content; *User Acceptance Testing*
 
 ---
 
-## 3. Hasil dan Pembahasan
+## I. PENDAHULUAN
 
-### 3.1 Implementasi Antarmuka dan Fitur Utama
-Sistem informasi pemasaran **UMKM Promo** berhasil diimplementasikan menggunakan HTML5, Bootstrap 5, dan JavaScript modular (ES Modules) dengan layanan Firebase Authentication serta Cloud Firestore, dan dipublikasikan secara daring melalui GitHub Pages. Fungsionalitas sistem terbagi ke dalam tiga hak akses utama:
-1. **Peran Pengunjung:** Dapat menjelajahi katalog 30 produk UMKM khas Madura beserta foto asli, harga, dan ketersediaan stok; melakukan pencarian kata kunci, penyaringan kategori, dan pengurutan harga; melihat rincian ulasan pembeli; serta menggunakan fitur **Rekomendasi Konten Promosi** untuk menghasilkan draf judul promosi, *caption*, dan tagar media sosial secara otomatis berdasarkan data produk terpilih.
-2. **Peran Pembeli:** Dapat melakukan pendaftaran akun, masuk (*login*), pengaturan ulang kata sandi melalui surel (*email*), pengelolaan keranjang belanja dengan dukungan kode voucher diskon, proses *checkout* beserta alamat pengiriman, pembayaran QRIS dengan unggah bukti bayar, pemantauan status pesanan, pengajuan retur, hingga komunikasi langsung dengan penjual melalui fitur obrolan (*chat*).
-3. **Peran Administrator (Pemilik Toko):** Dapat mengelola data produk (tambah, ubah, dan sembunyikan produk), memperbarui stok secara langsung, mengatur kode voucher, memverifikasi pesanan masuk beserta bukti pembayaran, memproses pengajuan retur, serta mengunduh laporan penjualan berkala dalam format CSV.
+Perkembangan teknologi informasi dan internet telah mengubah pola transaksi perdagangan dari model konvensional menuju ekosistem perdagangan elektronik (*e-commerce*) yang dapat diakses kapan saja dan dari mana saja [2]. Bagi pelaku Usaha Mikro, Kecil, dan Menengah (UMKM), pemanfaatan sistem informasi berbasis website menjadi instrumen strategis untuk memperluas jangkauan pasar, mempercepat pelayanan pemesanan, serta meningkatkan daya saing produk lokal di tengah persaingan pasar digital [1], [3]. Namun, praktik pemasaran di lapangan menunjukkan bahwa banyak pelaku UMKM masih mengandalkan pencatatan manual dan promosi tidak terstruktur melalui pesan singkat, sehingga informasi ketersediaan stok sering tidak sinkron dan penyusunan kalimat promosi membutuhkan waktu lama.
 
-### 3.2 Hasil Pengujian *Black-Box Testing*
-Pengujian fungsional dilakukan pada 16 skenario utama untuk memastikan seluruh alur kerja berjalan sesuai rancangan. Ringkasan hasil pengujian ditampilkan pada Tabel 1.
+Sejumlah penelitian terdahulu telah mengkaji pengembangan sistem informasi pemasaran dan penjualan berbasis web bagi UMKM. Hanum dkk. [1] merancang sistem informasi UMKM berbasis web untuk promosi digital menggunakan metode *Rapid Application Development* (RAD) yang tervalidasi melalui pengujian *Black-Box* dan *User Acceptance Testing* (UAT). Nungsiyati dkk. [3] mengembangkan sistem informasi pemasaran produk UMKM berbasis website yang menampilkan ketersediaan stok dan ulasan pelanggan guna meningkatkan kepercayaan pembeli. Perwitasari dkk. [4] membangun sistem katalog promosi UMKM berbasis web yang responsif pada perangkat seluler sehingga memudahkan pelaku usaha mengelola etalase digital. Sementara itu, Pratama [5] merancang sistem informasi penjualan UMKM dengan alur keranjang belanja, *checkout*, dan unggah bukti pembayaran untuk menggantikan pencatatan transaksi manual, dan Yakub dkk. [2] menekankan pentingnya kombinasi pengujian Alpha (*Black-Box*) dan Beta (UAT) berbasis lima indikator kegunaan untuk menjamin kesesuaian sistem dengan kebutuhan pengguna akhir.
 
-| No | Modul Pengujian | Skenario Uji | Hasil yang Diharapkan | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| 1 | Katalog Produk | Pencarian, filter kategori, dan urut harga | Daftar produk tampil sesuai kriteria filter | Valid |
-| 2 | Rekomendasi Konten | Memilih produk dan membuat templat promosi | Judul, *caption*, dan tagar terbentuk otomatis | Valid |
-| 3 | Autentikasi Akun | Daftar akun baru, masuk, dan lupa kata sandi | Sesi pengguna aktif dan tautan reset terkirim | Valid |
-| 4 | Keranjang & Voucher | Menambah jumlah beli dan menerapkan voucher | Total belanja terhitung otomatis sesuai diskon | Valid |
-| 5 | *Checkout* & QRIS | Mengisi alamat dan mengunggah bukti bayar | Data pesanan tersimpan ke koleksi `orders` | Valid |
-| 6 | Komunikasi & Retur | Mengirim pesan *chat* dan mengajukan retur | Pesan dan status retur tampil waktu nyata | Valid |
-| 7 | Manajemen Admin | Ubah stok, verifikasi bayar, dan ekspor CSV | Stok diperbarui dan berkas CSV terunduh | Valid |
-
-Berdasarkan hasil pengujian keseluruhan pada 16 skenario, tingkat keberhasilan fungsional sistem mencapai 100% tanpa ditemukan galat kritis pada alur transaksi maupun sinkronisasi basis data.
-
-### 3.3 Hasil Evaluasi *User Acceptance Testing* (UAT)
-Evaluasi UAT dilakukan terhadap 10 responden untuk menilai kemudahan navigasi, kejelasan informasi katalog, manfaat fitur rekomendasi konten promosi, serta kelancaran alur pemesanan. Rekapitulasi skor penilaian menghasilkan persentase kelayakan rata-rata sebesar **72,15%** yang berada pada kategori **Layak** (rentang 61%–80%). Hasil ini sejalan dengan temuan studi evaluasi sistem *e-commerce* UMKM terdahulu [2], [5] yang menunjukkan bahwa integrasi katalog digital dan kemudahan transaksi meningkatkan penerimaan pengguna, sementara catatan masukan responden menjadi acuan penyempurnaan antarmuka berbasis Bootstrap 5 dan kelengkapan pelaporan penjualan.
+Berdasarkan tinjauan literatur sistematis (*Systematic Literature Review*) terhadap studi-studi tersebut, ditemukan kesenjangan (*research gap*) bahwa sistem *e-commerce* UMKM yang ada umumnya berfokus pada katalog produk dan pencatatan transaksi semata, tetapi belum menyediakan modul terintegrasi yang membantu pelaku UMKM menghasilkan templat judul, deskripsi persuasif, dan tagar promosi secara otomatis dari atribut produk yang tersedia. Oleh karena itu, penelitian ini bertujuan merancang dan membangun sistem informasi pemasaran produk UMKM berbasis website dengan fitur rekomendasi konten promosi otomatis, serta mengevaluasi keandalan fungsional dan tingkat penerimaan penggunanya secara kuantitatif.
 
 ---
 
-## 4. Kesimpulan
-Sistem informasi pemasaran produk UMKM berbasis website (**UMKM Promo**) dengan fitur rekomendasi konten promosi berhasil dirancang, dibangun, dan diimplementasikan menggunakan arsitektur ringan berbasis Bootstrap 5, JavaScript modular, serta Firebase Authentication dan Cloud Firestore. Hasil pengujian fungsional *Black-Box Testing* pada 16 skenario menunjukkan tingkat keberhasilan 100%, sedangkan evaluasi *User Acceptance Testing* (UAT) dari 10 responden memperoleh skor kelayakan sebesar 72,15% dengan kategori layak. Integrasi katalog daring, pengelolaan pesanan terstruktur, dan generator konten promosi berbasis templat terbukti membantu pelaku UMKM mengelola pemasaran digital secara terpadu. Pengembangan selanjutnya dapat diarahkan pada integrasi gerbang pembayaran otomatis (*payment gateway*) serta perluasan jumlah responden UAT pada berbagai sektor UMKM.
+## II. METODE
+
+### A. Tahapan Pengembangan Sistem
+Penelitian ini menggunakan pendekatan rekayasa perangkat lunak terstruktur melalui empat tahapan utama yang saling berkesinambungan:
+1. **Analisis Kebutuhan dan Tinjauan Literatur:** Mengidentifikasi kebutuhan fungsional tiga aktor utama sistem (pengunjung umum, pembeli terdaftar, dan administrator UMKM) serta memetakan fitur pembeda berdasarkan kajian pustaka [1]–[5].
+2. **Perancangan Arsitektur dan Basis Data:** Merancang antarmuka responsif berbasis perangkat seluler (*mobile-first*) serta struktur koleksi dokumen pada basis data awan (*cloud database*) yang mencakup entitas produk, pengguna, keranjang belanja, pesanan, kupon diskon, pesan obrolan, dan pengajuan retur.
+3. **Implementasi Sistem:** Mengembangkan aplikasi web menggunakan HTML5, Bootstrap 5, dan JavaScript ES Modules yang terhubung dengan layanan Firebase Authentication untuk manajemen hak akses serta Cloud Firestore untuk sinkronisasi data stok dan transaksi secara waktu nyata (*real-time*). Pada modul promosi, sistem menyusun rekomendasi naskah promosi otomatis berdasarkan nama produk, kategori, harga, dan keunggulan produk agar siap disalin ke media sosial.
+4. **Pengujian dan Evaluasi:** Menguji kelayakan sistem menggunakan metode pengujian Alpha (*Black-Box Testing*) dan pengujian Beta (*User Acceptance Testing*) sebagaimana diterapkan pada evaluasi sistem perdagangan elektronik [2].
+
+### B. Formulasi Pengujian Penerimaan Pengguna (UAT)
+Pengujian Beta menggunakan instrumen kuesioner skala Likert lima tingkat (nilai 5 untuk Sangat Setuju hingga nilai 1 untuk Sangat Tidak Setuju) yang disusun berdasarkan lima dimensi kualitas kegunaan perangkat lunak, yaitu *Learnability* (kemudahan dipelajari), *Efficiency* (kecepatan penyelesaian tugas), *Memorability* (kemudahan diingat), *Errors* (ketahanan dan pemulihan dari kesalahan), serta *Satisfaction* (kepuasan keseluruhan pengguna) [2].
+
+Perhitungan skor setiap butir pertanyaan ($Qn$) dan persentase kelayakan keseluruhan ($P$) mengacu pada Persamaan (1) dan Persamaan (2) [2]:
+
+$$Qn = \sum_{i=1}^{5} F(i) \times \text{scale}(i) \qquad (1)$$
+
+$$P = \frac{\text{Total } Qn}{N \times 5} \times 100\% \qquad (2)$$
+
+dengan $Qn$ menyatakan total skor pada pertanyaan ke-$n$, $F(i)$ merupakan frekuensi jawaban responden pada skala ke-$i$, $\text{scale}(i)$ adalah bobot nilai skala Likert ($1$ sampai $5$), dan $N$ menyatakan jumlah total responden. Nilai persentase akhir kemudian diinterpretasikan menggunakan kriteria interval penilaian pada Tabel 1 [2].
+
+**Tabel 1. Kriteria Interval Persentase Penilaian UAT [2]**
+
+| Rentang Persentase (%) | Kategori Kelayakan |
+| :---: | :--- |
+| 0,00% – 19,99% | Sangat Tidak Baik / Tidak Layak |
+| 20,00% – 39,99% | Kurang Baik / Kurang Layak |
+| 40,00% – 59,99% | Netral / Cukup Layak |
+| 60,00% – 79,99% | Baik / Layak |
+| 80,00% – 100,00% | Sangat Baik / Sangat Layak |
 
 ---
 
-## Daftar Pustaka
-[1] R. Hanum, D. H. Fachrudin, dan C. Rohyana, "Rancang Bangun Sistem Informasi UMKM Berbasis Web untuk Promosi Digital Menggunakan Metode Rapid Application Development (RAD)," *MALCOM: Indonesian Journal of Machine Learning and Computer Science*, vol. 6, no. 1, hlm. 314–323, Jan. 2026, doi: 10.57152/malcom.v6i1.2421.
-[2] H. Yakub, B. Daniawan, A. Wijaya, dan L. Damayanti, "Sistem Informasi E-Commerce Berbasis Website Dengan Metode Pengujian User Acceptance Testing," *JSITIK: Jurnal Sistem Informasi dan Teknologi Informasi Komputer*, vol. 2, no. 2, hlm. 113–127, Jun. 2024, doi: 10.53624/jsitik.v2i2.362.
-[3] Nungsiyati, E. Febriyani, S. Mukodimah, dan M. Muslihudin, "Sistem Informasi Pemasaran Produk UMKM Berbasis Website," *Jurnal TAM (Technology Acceptance Model)*, vol. 15, no. 1, hlm. 74–82, Jul. 2024.
-[4] I. D. Perwitasari dkk., "Web-Based MSMEs Promotion Catalog System Design using Agile Scrum," *JIMAT*, vol. 4, no. 4, doi: 10.47065/jimat.v4i4.407.
-[5] A. Pratama, *Sistem Informasi Penjualan Produk UMKM Berbasis Website*, Naskah Publikasi Teknik Informatika, Universitas Muhammadiyah Surakarta, 2023.
+## III. HASIL DAN PEMBAHASAN
+
+### A. Hasil Implementasi Sistem
+Sistem informasi pemasaran produk UMKM berhasil diimplementasikan dalam bentuk aplikasi web responsif yang dapat diakses melalui peramban ponsel pintar maupun komputer desktop. Sistem menyediakan katalog berisi 30 produk UMKM beserta informasi kategori, harga, deskripsi rinci, dan indikator jumlah stok yang diperbarui secara otomatis setiap kali transaksi diverifikasi.
+
+Fitur utama yang membedakan sistem ini adalah modul **Rekomendasi Konten Promosi**, yang secara otomatis menghasilkan variasi judul penawaran, narasi promosi persuasif, dan rekomendasi tagar relevan berdasarkan data produk terpilih sehingga pelaku UMKM dapat langsung menyalin dan membagikan materi promosi ke kanal pemasaran digital. Pada sisi transaksi, sistem menyediakan keranjang belanja, validasi kode kupon diskon, pembayaran melalui kode QRIS beserta fitur unggah bukti pembayaran, komunikasi obrolan waktu nyata antara pembeli dan penjual, pengajuan retur pesanan, serta dasbor administrator untuk verifikasi pembayaran dan ekspor laporan penjualan dalam format CSV.
+
+### B. Hasil Pengujian Alpha (*Black-Box Testing*)
+Pengujian Alpha dilakukan untuk memverifikasi kesesuaian fungsional setiap modul sistem terhadap spesifikasi kebutuhan tanpa meninjau struktur kode internal. Sebanyak 16 skenario pengujian dijalankan yang mencakup seluruh hak akses pengguna, sebagaimana dirangkum pada Tabel 2.
+
+**Tabel 2. Ringkasan Hasil Pengujian Alpha (*Black-Box Testing*)**
+
+| No | Modul yang Diuji | Skenario Pengujian | Hasil yang Diharapkan | Status |
+| :---: | :--- | :--- | :--- | :---: |
+| 1 | Katalog Produk | Menampilkan daftar produk dan filter kategori | Produk tampil sesuai kategori beserta stok aktif | Valid |
+| 2 | Pencarian Produk | Mencari produk berdasarkan kata kunci nama | Sistem menyaring produk yang relevan secara langsung | Valid |
+| 3 | Rekomendasi Promosi | Memilih produk untuk dibuatkan naskah promosi | Sistem menghasilkan judul, narasi, dan tagar siap salin | Valid |
+| 4 | Registrasi Akun | Pendaftaran akun pembeli baru melalui formulir | Akun tersimpan pada sistem autentikasi dan masuk ke beranda | Valid |
+| 5 | Validasi Akun Ganda | Mendaftar ulang menggunakan alamat surel terdaftar | Sistem menolak pendaftaran dan menampilkan pesan galat | Valid |
+| 6 | Autentikasi Masuk | Masuk ke sistem sebagai pembeli maupun administrator | Pengguna diarahkan ke dasbor sesuai peran masing-masing | Valid |
+| 7 | Keranjang Belanja | Menambah produk dan mengubah kuantitas pesanan | Sub-total tagihan dihitung otomatis sesuai jumlah barang | Valid |
+| 8 | Validasi Stok Habis | Memesan produk melebihi ketersediaan stok | Sistem mencegah pemesanan dan memberi peringatan stok | Valid |
+| 9 | Kode Kupon Diskon | Memasukkan kode kupon promosi pada halaman keranjang | Potongan harga diterapkan otomatis pada total tagihan | Valid |
+| 10 | *Checkout* & QRIS | Membuat pesanan dan mengunggah bukti pembayaran | Status pesanan tercatat menunggu verifikasi administrator | Valid |
+| 11 | Obrolan Waktu Nyata | Mengirim pesan antara pembeli dan penjual | Pesan terkirim dan tampil langsung tanpa memuat ulang laman | Valid |
+| 12 | Pengajuan Retur | Pembeli mengajukan pengembalian pesanan bermasalah | Permintaan retur masuk ke daftar pantauan administrator | Valid |
+| 13 | Manajemen Produk | Administrator menambah, mengubah, dan menghapus produk | Perubahan data produk langsung tersinkronisasi ke katalog | Valid |
+| 14 | Verifikasi Pembayaran | Administrator menyetujui bukti bayar pesanan | Status pesanan berubah lunas dan stok produk berkurang | Valid |
+| 15 | Manajemen Kupon | Administrator membuat dan menonaktifkan kode promo | Kupon aktif dapat digunakan pembeli saat *checkout* | Valid |
+| 16 | Ekspor Laporan CSV | Administrator mengunduh rekapitulasi transaksi | Berkas CSV terunduh berisi rincian pesanan terverifikasi | Valid |
+
+Berdasarkan Tabel 2, seluruh 16 skenario pengujian fungsional memperoleh status **Valid (100%)**, yang membuktikan bahwa logika bisnis, validasi masukan, dan sinkronisasi basis data berjalan sesuai rancangan.
+
+### C. Hasil Pengujian Beta (*User Acceptance Testing*) dan Pembahasan Kritis
+Pengujian Beta melibatkan 10 responden yang terdiri atas pelaku usaha mikro dan calon pengguna aplikasi untuk mengevaluasi kemudahan penggunaan sistem secara langsung. Hasil rekapitulasi kuesioner UAT pada kelima dimensi kegunaan disajikan pada Tabel 3.
+
+**Tabel 3. Rekapitulasi Hasil Pengujian *User Acceptance Testing* (UAT)**
+
+| Dimensi Pengujian | Indikator Penilaian | Persentase Skor (%) | Kategori |
+| :--- | :--- | :---: | :---: |
+| *Learnability* | Kemudahan memahami alur navigasi dan fitur katalog | 74,00% | Baik / Layak |
+| *Efficiency* | Kecepatan menyusun konten promosi dan proses pemesanan | 72,00% | Baik / Layak |
+| *Memorability* | Kemudahan mengingat letak menu pengelolaan dan transaksi | 71,50% | Baik / Layak |
+| *Errors* | Kejelasan pesan peringatan dan pencegahan kesalahan input | 70,25% | Baik / Layak |
+| *Satisfaction* | Kepuasan tampilan visual dan manfaat fitur rekomendasi promosi | 73,00% | Baik / Layak |
+| **Rata-rata Keseluruhan** | **Tingkat Penerimaan Pengguna Akhir** | **72,15%** | **Baik / Layak** |
+
+Merujuk pada kriteria interval pada Tabel 1, skor rata-rata UAT sebesar **72,15%** menempatkan sistem dalam kategori **Baik / Layak** (rentang 60%–79,99%) [2]. Apabila dibandingkan secara kritis dengan studi terdahulu—seperti Yakub dkk. [2] yang memperoleh skor UAT 92,3%, Syahputri dan Anggoro [6] sebesar 85,4%, serta Romadiana dkk. [7] sebesar 83,86%—capaian skor 72,15% pada penelitian ini berada pada tingkat kelayakan menengah ke atas dan menunjukkan ruang penyempurnaan yang terukur.
+
+Secara analitis, perbedaan capaian skor tersebut dipengaruhi oleh tiga faktor empiris di lapangan, sejalan dengan temuan Suman dan Sahibuddin [8] mengenai tantangan UAT pada pengguna dengan tingkat literasi digital yang beragam:
+1. **Kepadatan Alur Multi-Peran pada Layar Seluler:** Sistem ini mengintegrasikan fitur katalog, generator konten promosi, kupon diskon, hingga unggah bukti bayar QRIS dalam satu aplikasi web, sehingga responden yang baru pertama kali menggunakan sistem memerlukan waktu adaptasi pada tahap awal (*Learnability* 74,00% dan *Memorability* 71,50%).
+2. **Verifikasi Pembayaran Semi-Manual:** Proses pembayaran QRIS masih mensyaratkan pengguna mengunggah tangkapan layar bukti transfer dan menunggu validasi manual oleh administrator, yang memengaruhi persepsi kecepatan transaksi (*Efficiency* 72,00%).
+3. **Kebutuhan Panduan Interaktif Kontekstual:** Dimensi *Errors* memperoleh nilai terendah sebesar 70,25% karena pengguna pemula membutuhkan petunjuk langkah demi langkah (*onboarding tooltip*) saat mengisi parameter produk untuk menghasilkan konten promosi maupun saat mengajukan retur.
+
+Temuan ini memberikan arah pengembangan konkret bagi penelitian selanjutnya, yaitu penambahan panduan interaktif bagi pengguna baru serta integrasi gerbang pembayaran otomatis (*payment gateway*) agar proses verifikasi transaksi berlangsung seketika tanpa intervensi manual administrator.
+
+---
+
+## IV. KESIMPULAN
+
+Sistem informasi pemasaran produk UMKM berbasis website dengan fitur rekomendasi konten promosi telah berhasil dirancang, dibangun, dan diuji coba. Pengujian Alpha menggunakan metode *Black-Box Testing* pada 16 skenario lintas peran menghasilkan tingkat validitas fungsional sebesar 100%, yang memastikan seluruh fitur katalog, generator templat promosi, keranjang belanja, kupon diskon, *checkout* QRIS, obrolan waktu nyata, retur, dan ekspor laporan CSV bekerja sesuai spesifikasi. Pengujian Beta melalui *User Acceptance Testing* kepada 10 responden menghasilkan skor penerimaan rata-rata sebesar 72,15% yang masuk dalam kategori Baik atau Layak. Untuk meningkatkan skor penerimaan pengguna pada pengembangan berikutnya, disarankan penambahan fitur panduan interaktif pada antarmuka pengguna pemula serta integrasi pembayaran otomatis guna mempercepat proses konfirmasi pesanan.
+
+---
+
+## DAFTAR PUSTAKA
+
+[1] R. Hanum, D. H. Fachrudin, dan C. Rohyana, "Rancang Bangun Sistem Informasi UMKM Berbasis Web untuk Promosi Digital Menggunakan Metode Rapid Application Development (RAD)," *MALCOM: Indonesian Journal of Machine Learning and Computer Science*, vol. 6, no. 1, hlm. 314–323, Jan. 2026, doi: 10.57152/malcom.v6i1.2421.  
+[2] H. Yakub, B. Daniawan, A. Wijaya, dan L. Damayanti, "Sistem Informasi E-Commerce Berbasis Website Dengan Metode Pengujian User Acceptance Testing," *JSITIK: Jurnal Sistem Informasi dan Teknologi Informasi Komputer*, vol. 2, no. 2, hlm. 113–127, Jun. 2024, doi: 10.53624/jsitik.v2i2.362.  
+[3] Nungsiyati, E. Febriyani, S. Mukodimah, dan M. Muslihudin, "Sistem Informasi Pemasaran Produk UMKM Berbasis Website," *Jurnal TAM (Technology Acceptance Model)*, vol. 15, no. 1, hlm. 74–82, Jul. 2024.  
+[4] I. D. Perwitasari dkk., "Web-Based MSMEs Promotion Catalog System Design using Agile Scrum," *JIMAT*, vol. 4, no. 4, doi: 10.47065/jimat.v4i4.407.  
+[5] A. Pratama, *Sistem Informasi Penjualan Produk UMKM Berbasis Website*, Naskah Publikasi Teknik Informatika, Universitas Muhammadiyah Surakarta, 2023.  
+[6] A. N. Syahputri dan D. A. Anggoro, "Penerapan Sistem Informasi Penjualan Dengan Platform E-Commerce Pada Perusahaan Daerah Apotek Sari Husada Demak," *SINTECH (Science and Information Technology Journal)*, vol. 3, no. 1, hlm. 58–69, 2020, doi: 10.31598/sintechjournal.v3i1.540.  
+[7] P. Romadiana, S. Lusa, L. I. Sari, D. Wahyuningsih, E. Helmud, dan T. Sugihartono, "E-Commerce Portal as Promotion Media and Market Place by Adopting Business Model Innovation for SMEs," *2020 8th Int. Conf. Cyber IT Serv. Manag. (CITSM)*, hlm. 3–8, 2020, doi: 10.1109/CITSM50537.2020.9268787.  
+[8] R. Suman dan S. Sahibuddin, "User acceptance testing in mobile health applications: An overview and the Challenges," *ACM Int. Conf. Proceeding Ser.*, vol. Part F1483, hlm. 145–149, 2019, doi: 10.1145/3322645.3322670.  
