@@ -13,7 +13,6 @@ KATA_TIDAK_BAKU = {
     "kwalitas": "kualitas",
     "obyek": "objek",
     "subyek": "subjek",
-    "jadwal": "jadwal",
     "di buat": "dibuat",
     "di lakukan": "dilakukan",
     "di gunakan": "digunakan",
@@ -30,6 +29,8 @@ def periksa_file(nama_file):
 
     temuan = 0
     for no, baris in enumerate(baris_list, start=1):
+        if baris.strip().startswith("|") and "---" in baris:
+            continue
         teks_kecil = baris.lower()
         for salah, benar in KATA_TIDAK_BAKU.items():
             if re.search(r"\b" + re.escape(salah) + r"\b", teks_kecil):
@@ -43,7 +44,7 @@ def periksa_file(nama_file):
             temuan += 1
 
     if temuan == 0:
-        print(f"OK: Tidak ditemukan salah ketik atau kata tidak baku pada {nama_file}.")
+        print(f"OK: 0 salah ketik dan 0 kata tidak baku pada {nama_file}.")
     else:
         print(f"Total temuan yang perlu diperbaiki: {temuan}")
 
